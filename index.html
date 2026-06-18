@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora — Ciclo Absorción Simple LiBr-H₂O 📱</title>
+  <link rel="icon" href="file:///C:/Users/Widows11GX/Downloads/programacion%20absorcion%20primera%20etapa/Figura-44-Esquema-de-un-sistema-de-absorcion-de-LiBr-H2O-de-simple-efecto-y-una-etapa.webp">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-badge">ASHRAE · LiBr-H₂O ⚙️</div>
+      <h1 class="header-title">Ciclo de Absorción<br><span>Con Simple Etapa</span></h1>
+<!-- Imagen debajo del título -->
+    <img src="escudo.png"
+         alt="Sistema de absorción LiBr-H₂O"
+         class="imagen-titulo">
+
+      <p class="header-sub">Ingrese los parámetros del sistema y obtenga el análisis termodinámico completo</p>
+    </div>
+    <div class="header-glow"></div>
+  </header>
+
+  <!-- FORMULARIO DE DATOS -->
+  <main class="main">
+    <section class="card card-inputs">
+      <h2 class="card-title"><span class="step-num">01</span> Datos del Sistema 📱</h2>
+
+      <div class="inputs-grid">
+        <div class="input-group">
+          <label for="T_evap">T<sub>evap</sub> °C</label>
+          <div class="input-wrap">
+            <input type="number" id="T_evap" value="9" step="0.1" />
+            <span class="unit">°C</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="T_cond">T<sub>cond</sub> °C</label>
+          <div class="input-wrap">
+            <input type="number" id="T_cond" value="35" step="0.1" />
+            <span class="unit">°C</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="T_abs">T<sub>abs</sub> °C</label>
+          <div class="input-wrap">
+            <input type="number" id="T_abs" value="30" step="0.1" />
+            <span class="unit">°C</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="T_gen">T<sub>GE </sub> °C</label>
+          <div class="input-wrap">
+            <input type="number" id="T_gen" value="90" step="0.1" />
+            <span class="unit">°C</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="Pe">P<sub>e</sub> (frío) kW</label>
+          <div class="input-wrap">
+            <input type="number" id="Pe" value="10" step="0.1" />
+            <span class="unit">kW</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="DeltaT_int">ΔT intercambiador 1...14 °C</label>
+          <div class="input-wrap">
+            <input type="number" id="DeltaT_int" value="14" step="1" />
+            <span class="unit">°C</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-calc" id="btnCalc" onclick="calcular()">
+        <span class="btn-icon">⚙</span> Calcular
+      </button>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="card card-results" id="resultSection" style="display:none">
+
+      <!-- PRESIONES -->
+      <h2 class="card-title"><span class="step-num">02</span> Presiones de Saturación</h2>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">P<sub>evap</sub> = P₈</div>
+          <div class="result-val" id="r_P8">—</div>
+          <div class="result-unit">kPa</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">P<sub>cond</sub> = P₆</div>
+          <div class="result-val" id="r_P6">—</div>
+          <div class="result-unit">kPa</div>
+        </div>
+      </div>
+
+      <!-- imagen -->
+       <div style="text-align:center;">
+       <img
+        src="tabla 2.png"
+        alt="Ciclo de absorción simple"
+        width="800">
+      </div>
+
+      <!-- CONCENTRACIONES -->
+      <h2 class="card-title mt"><span class="step-num">03</span> Concentraciones LiBr  45 ≤ X ≤ 70%</h2>
+      <div class="result-row">
+        <div class="result-box accent">
+          <div class="result-label">X₂ — Solución fuerte</div>
+          <div class="result-val" id="r_X2">—</div>
+          <div class="result-unit">% LiBr</div>
+        </div>
+        <div class="result-box accent">
+          <div class="result-label">X₄ — Solución débil</div>
+          <div class="result-val" id="r_X4">—</div>
+          <div class="result-unit">% LiBr</div>
+        </div>
+      </div>
+
+      <!-- imagen -->
+       <div style="text-align:center;">
+       <img
+        src="tabla.png"
+        alt="Ciclo de absorción simple"
+        width="500">
+      </div>
+
+      <!-- FLUJOS MÁSICOS -->
+      <h2 class="card-title mt"><span class="step-num">04</span> Flujos Másicos</h2>
+      <div class="result-row three">
+        <div class="result-box">
+          <div class="result-label">ṁ₈ — Refrigerante</div>
+          <div class="result-val" id="r_m8">—</div>
+          <div class="result-unit">kg/h</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">ṁ₄ — Sol. fuerte</div>
+          <div class="result-val" id="r_m4">—</div>
+          <div class="result-unit">kg/h</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">ṁ₃ — Sol. débil</div>
+          <div class="result-val" id="r_m3">—</div>
+          <div class="result-unit">kg/h</div>
+        </div>
+      </div>
+
+      <!-- TABLA DE PUNTOS -->
+      <h2 class="card-title mt"><span class="step-num">05</span> Resumen de Tabla de Estado — Todos los Puntos</h2>
+      <div class="table-wrap">
+        <table id="tablaEstados">
+          <thead>
+            <tr>
+              <th>Punto</th>
+              <th>P [kPa]</th>
+              <th>T [°C]</th>
+              <th>X [%]</th>
+              <th>H [kJ/kg]</th>
+              <th>ṁ [kg/h]</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyEstados"></tbody>
+        </table>
+      </div>
+
+      <!-- BALANCES ENERGÉTICOS -->
+      <h2 class="card-title mt"><span class="step-num">06</span> Balances Energéticos</h2>
+      <div class="result-row four">
+        <div class="result-box energy">
+          <div class="result-label">Q̇ Generador</div>
+          <div class="result-val" id="r_Qgen">—</div>
+          <div class="result-unit">kW</div>
+        </div>
+        <div class="result-box energy">
+          <div class="result-label">Q̇ Condensador</div>
+          <div class="result-val" id="r_Qcond">—</div>
+          <div class="result-unit">kW</div>
+        </div>
+        <div class="result-box energy">
+          <div class="result-label">Q̇ Absorbedor</div>
+          <div class="result-val" id="r_Qabs">—</div>
+          <div class="result-unit">kW</div>
+        </div>
+        <div class="result-box energy">
+          <div class="result-label">Q̇ Intercambiador</div>
+          <div class="result-val" id="r_Qint">—</div>
+          <div class="result-unit">kW</div>
+        </div>
+      </div>
+
+      <!-- COP Y EFICIENCIA -->
+      <h2 class="card-title mt"><span class="step-num">07</span> Rendimiento del Ciclo</h2>
+      <div class="result-row three">
+        <div class="result-box highlight">
+          <div class="result-label">COP</div>
+          <div class="result-val" id="r_COP">—</div>
+          <div class="result-unit">adimensional</div>
+        </div>
+        <div class="result-box highlight">
+          <div class="result-label">Efi Intercambiador</div>
+          <div class="result-val" id="r_eta">—</div>
+          <div class="result-unit"></div>
+        </div>
+        <div class="result-box highlight">
+          <div class="result-label">Recirculación f</div>
+          <div class="result-val" id="r_f">—</div>
+          <div class="result-unit">ṁ₄/ṁ₈</div>
+        </div>
+      </div>
+
+      <!-- VERIFICACIÓN BALANCE GLOBAL -->
+      <div class="balance-check" id="balanceCheck"></div>
+
+      <div class="card">
+    <h3>Diagrama del ciclo de absorción LiBr-H₂O</h3>
+      <div class="contenedor-imagen">
+
+    <!-- Imagen -->
+    <img
+        src="https://www.researchgate.net/publication/400197542/figure/fig1/AS:11431281898715945@1769676160018/Figura1-Ciclo-de-simple-efecto-de-refrigeracion-por-absorcion.png"
+        alt="Ciclo de absorción simple"
+        class="diagrama">
+
+    <!-- Potencias -->
+    <div class="energia qcond">
+        Qcond = <span id="vQcond"></span> kW
+    </div>
+
+    <div class="energia qgen">
+        Qgen = <span id="vQgen"></span> kW
+    </div>
+
+    <div class="energia qevap">
+        Qevap = <span id="vQevap"></span> kW
+    </div>
+
+    <div class="energia qint">
+        Qint = <span id="vQint"></span> kW
+    </div>
+
+    <div class="energia qabs">
+      Qabs = <span id="vQabs"></span> kW
+    </div>
+
+</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Calculadora Termodinámica · Ciclo Absorción LiBr-H₂O · Correlaciones ASHRAE
+  </footer>
+  <footer class="footer">
+    Univ. Aquino Choqueticlla Oliver Fernando MEC 3338 "A"
+  </footer>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
